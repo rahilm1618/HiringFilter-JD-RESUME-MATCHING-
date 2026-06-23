@@ -1,0 +1,320 @@
+/* ═══════════════════════════
+   UploadForm Styles
+   ═══════════════════════════ */
+
+.upload-page {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Decorative blobs */
+.upload-blobs {
+  position: absolute;
+  inset: -80px;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.blob-1 {
+  width: 350px;
+  height: 280px;
+  top: 0;
+  left: 20%;
+  background: radial-gradient(circle, rgba(139,92,246,0.12), transparent 70%);
+}
+.blob-2 {
+  width: 250px;
+  height: 200px;
+  bottom: 0;
+  right: 20%;
+  background: radial-gradient(circle, rgba(6,182,212,0.1), transparent 70%);
+  animation-delay: -4s;
+}
+
+/* Hero */
+.upload-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.upload-badge {
+  margin-bottom: 20px;
+  display: inline-flex;
+}
+.upload-title {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.upload-subtitle {
+  max-width: 440px;
+  margin: 0 auto;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Form */
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .upload-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.upload-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding-left: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Dropzone */
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 270px;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  overflow: hidden;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  transition: all var(--transition-normal);
+}
+.dropzone:hover {
+  border-color: rgba(139,92,246,0.2);
+}
+.dropzone:hover .dropzone-icon {
+  border-color: rgba(139,92,246,0.2);
+  background: rgba(139,92,246,0.06);
+  color: var(--violet);
+}
+.dropzone.drag-over {
+  border-color: var(--violet);
+  border-width: 2px;
+  background: rgba(139,92,246,0.04);
+  box-shadow: 0 0 40px rgba(139,92,246,0.1);
+}
+.dropzone.has-file {
+  border-color: rgba(16,185,129,0.2);
+}
+
+.dropzone-shimmer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s;
+  background: linear-gradient(90deg, transparent, rgba(139,92,246,0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+  pointer-events: none;
+}
+.dropzone:hover .dropzone-shimmer {
+  opacity: 1;
+}
+
+.dropzone-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.dropzone-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  transition: all var(--transition-normal);
+}
+.dropzone-icon.success {
+  background: rgba(16,185,129,0.1);
+  border-color: rgba(16,185,129,0.15);
+  color: var(--emerald);
+}
+
+.dropzone-filename {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 220px;
+}
+.dropzone-filesize {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.dropzone-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.dropzone-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* JD textarea */
+.jd-textarea {
+  min-height: 270px;
+  padding: 20px;
+  border-radius: var(--radius-xl);
+}
+
+/* Step progress */
+.step-progress {
+  border-radius: var(--radius-xl);
+  padding: 20px;
+}
+.step-track {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1.5px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: all 0.5s;
+}
+.step-circle.done {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: white;
+  box-shadow: 0 0 16px rgba(139,92,246,0.3);
+}
+.step-circle.active {
+  background: var(--violet-dim);
+  border-color: rgba(139,92,246,0.4);
+  color: var(--violet-light);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+.step-label {
+  display: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.3s;
+}
+.step-label.visible { color: var(--text-primary); }
+@media (min-width: 640px) {
+  .step-label { display: inline; }
+}
+.step-line {
+  flex: 1;
+  height: 2px;
+  margin: 0 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.04);
+  transition: background 0.5s;
+}
+.step-line.filled {
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+}
+
+/* Error */
+.error-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: var(--radius-xl);
+  background: rgba(244,63,94,0.06);
+  border: 1px solid rgba(244,63,94,0.12);
+  color: var(--rose-light);
+  font-size: 14px;
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  font-size: 15px;
+  border-radius: var(--radius-xl);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--violet), var(--indigo), #7c3aed);
+  box-shadow: 0 8px 32px rgba(139,92,246,0.2);
+}
+.submit-btn:hover:not(:disabled) {
+  box-shadow: 0 12px 40px rgba(139,92,246,0.35);
+  transform: translateY(-2px);
+}
+.submit-btn:hover:not(:disabled) .submit-shimmer {
+  opacity: 1;
+}
+.submit-btn:hover:not(:disabled) .submit-arrow {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.submit-shimmer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.submit-arrow {
+  opacity: 0;
+  transition: all var(--transition-normal);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
